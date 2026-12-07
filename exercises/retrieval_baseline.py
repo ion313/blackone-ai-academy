@@ -4,6 +4,7 @@
 الأسئلة الوهمية وتسجيل متى يرجع المقطع الصحيح ومتى يمتنع.
 """
 import re
+import unicodedata
 
 SOURCES = {
     "hours": "المكتبة تفتح صباح السبت",
@@ -14,8 +15,21 @@ SOURCES = {
 STOP_WORDS = {"هل", "ما", "متى", "كيف", "في", "من", "عن", "هي", "هو"}
 
 
+ARABIC_VARIANTS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ـ": None})
+
+
+def normalize(text):
+    """Fold common Arabic spelling variants, not word stems or meanings."""
+    text = unicodedata.normalize("NFKC", text).casefold().translate(ARABIC_VARIANTS)
+    return "".join(
+        char for char in text
+        if not (unicodedata.category(char).startswith("M")
+                and 0x0600 <= ord(char) <= 0x08FF)
+    )
+
+
 def tokens(text):
-    return set(re.findall(r"[^\W_]+", text.casefold())) - STOP_WORDS
+    return set(re.findall(r"[^\W_]+", normalize(text))) - STOP_WORDS
 
 
 def retrieve(query, sources=SOURCES, min_matches=2):

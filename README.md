@@ -18,6 +18,16 @@ python exercises/metrics.py
 مصادر إضافية: [Python Tutorial](https://docs.python.org/3/tutorial/) · [Google ML Crash Course](https://developers.google.com/machine-learning/crash-course) · [Hugging Face Learn](https://huggingface.co/learn)
 
 
+## تمرين الاسترجاع العربي
+
+من جذر المشروع، شغّل `python exercises/retrieval_baseline.py`. التمرين يقارن
+الكلمات المشتركة، ويزيل التشكيل والتطويل ويوحّد أشكال الألف قبل المقارنة.
+يعرض المقطع الأصلي كما هو، ويمتنع عن الإجابة إذا كان التطابق ضعيفاً أو تعادل
+مصدران. لا يفهم المرادفات ولا يعتمد على نموذج لغوي أو اتصال بالإنترنت.
+
+جرّب سؤالاً مشكولاً عن مواعيد المكتبة، ثم سؤالاً لا إجابة له في المقاطع.
+للتحقق: `python -m unittest discover -s tests`.
+
 ## Download and contribute
 
 On the repository home page, select **Code → Download ZIP** and extract the files. No GitHub account is needed to download. You can also clone a copy with Git.
